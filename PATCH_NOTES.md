@@ -1,36 +1,149 @@
 # Mega Man X2 Co-op (Final Mix Mod): Patch Notes
 
-## v0.58
+## v0.58-enemy31
 
-Patch: `MMX2_Coop_v0.58.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`; the patched
-ROM's CRC32 is `0C9559FF`). Includes everything in v0.57 below.
+- **Fixed: the title menus could freeze the game.** Pressing Start on the same frame as Up, Down, Select or B (on the main menu, the difficulty menus, Boss Rush or VS mode) made the menu draw itself twice in one frame. That overflowed the buffer the game uses to update the screen, and the game stopped on a black screen. The menu now draws only once per frame, and what you see is the same as pressing the buttons one after the other. Every earlier build had this; the original game doesn't.
 
-**Fixed: Wheel Gator's stage.** The elevator platform's lid and jet flame could show as cyan blocks; they
-now recover. In the boss fight with a partner, player 2's health bar could be wiped; it's now kept.
+## v0.58-enemy30
 
-**Fixed: Overdrive Ostrich's graphics in co-op.** Player 2 could take sprite memory holding Ostrich's
-graphics as he came in, garbling the boss. During that approach player 2 now uses other rows.
+- **Fixed: round 2 of a VS match could never start.** If player 1 lost round 1 and walked into the arena while the round message was still up, the opponent never came in (against PLAYER 2, CPU X and YOU VS BOTH). Now the opponent comes in shortly after player 1 is in the arena.
 
-**Fixed: enemy graphics garbled in co-op (the desert's scorpion and others).** Player 2 could take sprite
-memory a stage had loaded for its enemies before they appeared. In stages 1-8 he now avoids the rows
-the stage has loaded enemy graphics into.
+## v0.58-enemy29
 
-**Fixed: player 2 hidden through the desert sandstorm on the Ride Chaser.** On the bike he takes rows the
-sandstorm doesn't use. Anywhere else, if enemy graphics fill every spot he could use, he's placed as
-before instead of staying hidden.
+- **Fixed: Zero's health-bar icon in X's blue** for about half a second after a teleporter (entering a Boss Rush refight or coming back to the teleporter room), and for a frame or two after a respawn. Zero's colors are now there from the first frame.
 
-**Fixed: player 2 dropped out of Boss Rush at the escape.** After the eighth Maverick, when the
-teleporter room blows up and the players teleport to Zero and Sigma, player 2 no longer has to press
-Start again: he comes back by himself as the Zero fight starts, with full health. Story stage clears
-work as before.
+## v0.58-enemy28
 
-**Fixed: player 2 taking sprite memory another sprite is drawing from.** He could take rows a boss was
-drawing from that very frame (seen as the cocoon comes down in Morph Moth's arena), and the two clashed
-for a few frames. The screen's sprites are now checked when he takes rows. (Rows a boss starts using
-later can still clash for a few frames, as in earlier versions.)
+- **Slightly less co-op slowdown.** Two pieces of always-on co-op work are cheaper: drawing player 2 no longer moves player 1's unused effect slots out of the way in full, and the check over the partner's projectiles skips empty ones quickly. About 1.5% less work per game update in a busy fight; nothing plays differently.
+- **Tip for RetroArch (Snes9x core):** the core option "Reduce Slowdown" set to **Compatible** removes most co-op slowdown (about 65% to 92% speed in a busy boss fight). **Max** is no faster for this game. The "SuperFX Overclocking" option does nothing here (Mega Man X2 uses the Cx4 chip).
 
-**Player 2's health bar kept in story boss fights.** As in Boss Rush, his bar is saved after it's drawn
-and put back every frame while a boss bar is up, so nothing can wipe it mid-fight.
+## v0.58-enemy27
+
+- **Fixed: R + dash also switched Zero's weapon** when calling the Green Biker Dude. Now it only calls him, as for X; a quick R tap still switches weapons.
+
+## v0.58-enemy26
+
+- **New: the co-op bike in the ending.** In the cast roll's highway picture, X now rides the co-op Ride Chaser, with Zero sitting backwards on its back half, just like the two-player bike ride. In every ending.
+
+## v0.58-enemy25
+
+- **Fixed: the final fights stopped after the boss was beaten in co-op.** A beaten boss waits for "the player" to take his place in the scene that follows, and it was checking player 2 when he was closer. Now, while player 1 is in one of those scenes, enemies check player 1. Checked from the rival Zero's fight through both Sigma fights to the ending.
+
+## v0.58-enemy24
+
+- **Fixed: Magna Centipede getting stuck in co-op** after sending his tail pieces out. Some pieces flew off the screen or never settled, so he waited for them forever and could be beaten without a fight. Enemies aimed at player 2 now see where he was the frame before (so pieces follow his movement correctly), and each tail piece stays on one player until it's done.
+- **Zero can use the sub tanks** in the pause menu (Y on a tank, as for X).
+- **Zero holds Silk Shot's charged block again**: his buster comes out and the block sits at its tip, like X's. The pose had stopped working, which left the block floating in front of him.
+
+## v0.58-enemy23
+
+- **Fixed: Zero could become permanently invincible.** His Speed Burner technique (the rising uppercut) uses X's Shoryuken move, which makes him unhittable while it rises. If the move ended any way other than its normal landing, he stayed unhittable for good: enemies and spikes did nothing. Now the protection always ends with the move. A save already stuck this way recovers as soon as it's loaded on this build.
+
+## v0.58-enemy22
+
+- **Fixed: enemies and effects showing player 2's sprites in Flame Stag's stage** (co-op). The same sprite-memory clash as in Crystal Snail's stage and the fortress; player 2 now gives the memory back when they appear. All eight Maverick stages were checked again from each checkpoint; no other stage had it.
+
+## v0.58-enemy21
+
+- **Fixed: enemies and effects showing player 2's sprites in the X-Hunter fortress** (co-op, the first two fortress stages). Like the crystal in Crystal Snail's stage, some of their graphics share the sprite memory player 2 borrows. He now gives it back when they appear there too. Checked across the fortress stages, Sigma's stage and all eight Boss Rush arenas; no other clashes turned up.
+
+## v0.58-enemy20
+
+- **Fixed: co-op could walk past Magna Quartz** (Crystal Snail's stage). The sub-boss locks the screen only if player 1 hasn't gone past a certain point when it appears. The co-op camera keeps both players in view, so with player 2 behind it trailed player 1 and he was already past that point. In co-op the check now uses the camera's position, so the screen locks and you have to destroy it. Solo is unchanged.
+- **Fixed: the big crystal after Magna Quartz showed player 2's sprites** (co-op). It shares a block of sprite memory with the one player 2 had borrowed, so it showed pieces of him for a second or two. Player 2 now gives that memory back as soon as the crystal appears, as he already does for Morph Moth's junk robots. A flash of a frame or two can remain as it appears.
+
+## v0.58-enemy19
+
+- **The difficulty menus sit higher.** On the story and Boss Rush difficulty menus, the title (DIFFICULTY / BOSS RUSH) now sits right under FINAL MIX MOD, and ORIGINAL, HARD and EXTREME move up with it. That leaves an empty gap above the two description lines, so they no longer crowd the options. The other menus are unchanged.
+
+## v0.58-enemy18
+
+- **Co-op runs a little faster.** Switching between the two players' data now skips three slots when neither player is using them. In the Wheel Gator fight this cut that switching by about an eighth: with both players fighting the game went from 53% to 55% speed, and from 66% to 74% while they stood still. Nothing else changes.
+
+## v0.58-enemy17
+
+- **Co-op: you can see your player blink after a hit.** When co-op slows the game down (Wheel Gator's fight is the worst), the blink after taking a hit hid the player on most frames, so Zero looked invisible for a couple of seconds. In co-op the player is now hidden on one game update in four instead of every other one, so he stays easy to see while still blinking. Solo is unchanged.
+
+## v0.58-enemy16
+
+- **The difficulty descriptions fit on every screen.** On the story and Boss Rush difficulty menus, the two lines explaining the option sit a row higher, so emulators and TVs that crop the screen's edges (RetroArch by default) show them in full. They're also shorter, so X's cursor no longer covers them on EXTREME.
+
+## v0.58-enemy15
+
+- **Fixed: Wheel Gator's elevator showing cyan/white blocks (story EXTREME).** On story EXTREME, enemies get an extra update now and then. The elevator got one too, in the same frame it set up its lid and jet flame, and that left them drawn with the wrong graphics. Only enemies with health get the extra update now, so platforms like the elevator are left alone. Earlier builds repaired the blocks a frame later; that repair stays, for saves made before.
+
+## v0.58-enemy14
+
+- **VS mode: CPU X's armor follows the CPU level.** EASY and NORMAL: no armor. HARD: full armor. The armor screen against the CPU now sets player 1's armor only.
+- **Zero stands on the floor from the start.** CPU Zero (VS mode, and Zero before Sigma in Boss Rush) began each fight with his boots in the floor and rose once he first jumped or dashed, then floated a little above it. He now starts at his own floor height and his frames are back to the game's own.
+- **VS music:** the reported music stop couldn't be reproduced in testing or play, so it's closed.
+
+## v0.58-enemy13
+
+- **VS mode: two armor choices against the CPU.** Against CPU ZERO, CPU X and YOU VS BOTH, the armor screen offers only NO ARMOR and ARMOR. 1P ARMOR and 2P ARMOR stay for PLAYER 2 matches.
+
+## v0.58-enemy12
+
+- **VS mode: pick X or Zero.** A CHARACTER screen comes after the armor screen. Against PLAYER 2: X VS ZERO (as before), ZERO VS X or X VS X. Against the CPU (CPU ZERO, CPU X, YOU VS BOTH): X or ZERO for player 1; CPU X stays X. ZERO VS ZERO isn't available: the game has room for only one Zero player at a time.
+- **VS mode: armor protects the right player.** A hit on player 2 used player 1's armor. With 1P ARMOR player 2 took less damage, and with 2P ARMOR he didn't. Each player's own armor now counts.
+
+## v0.58-enemy11
+
+- **VS mode: the Green Biker Dude is off.** The VS pause menu shows GBD OFF and Select no longer switches him. Before, pressing Select in the VS pause menu changed the GBD setting for story and Boss Rush too. Your own GBD setting is kept for those modes.
+
+## v0.58-enemy10
+
+- **Zero's saber hits Zero 1 harder on ORIGINAL** (Boss Rush and story). A three-slash combo in co-op now does 1, 2, 2 (before 0, 1, 1). HARD and EXTREME are unchanged.
+- **Fixed: Zero's saber did 5 to Zero in v0.58-enemy9.** His saber's hit counted as X's full charge. It now gets only his own damage.
+
+## v0.58-enemy9
+
+- **Full charges hit Zero harder.** Against Zero (VS mode's CPU Zero, Zero before Sigma in Boss Rush, and story's Zero), X's full charge does 5 on ORIGINAL, 4 on HARD and 3 on EXTREME. In VS the CPU level counts: EASY 5, NORMAL 4, HARD 3. Before, it did no more than a half charge (2 in VS, 1 in Boss Rush).
+- **Boss Rush: half charges do at least 2 to Zero** (before: 1, and 0 on some hits with a partner or on HARD and EXTREME). Plain shots still don't hurt him.
+
+## v0.58-enemy8
+
+- **VS mode: armor for each player.** The VS armor screen has four choices: NO ARMOR, ARMOR (both), 1P ARMOR and 2P ARMOR. Each player keeps his own armor through the match: X's parts and their abilities, and Black Zero's look for Zero. In CPU X and YOU VS BOTH, "2P" is CPU X.
+
+## v0.58-enemy7
+
+- **VS mode: Zero stands on the floor.** CPU Zero was drawn 2 pixels low, with his boots in the floor. He now stands on it like X (also as Zero before Sigma in Boss Rush).
+- **VS mode: full health for round 2 against CPU X and player 2**, as against CPU ZERO. Before, player 1 started the next round with the health he had left.
+
+## v0.58-enemy6
+
+Fixes from a full review of the build.
+
+- **Fixed: button presses lost in co-op.** When an enemy near player 2 acted, a jump, shot, Start or D-pad press made on that frame could vanish for either player, including presses for struggling out of a grab or Crystal Snail's crystal.
+- **Fixed: player 2's Zero keeps up with armor parts mid-stage.** A part picked up during a stage now changes player 2's colors at once; before, they changed only when his palette moved. The color check no longer runs every frame for nothing.
+- **Fixed: a player 2 nobody asked for in Boss Rush.** After a co-op Boss Rush ended, starting another without a reset could bring player 2 in by himself. The automatic return now applies only to the escape from the teleporter room.
+- **Less slowdown in co-op boss fights.** Player 2's kept health bar is copied back in one block. With the color fix, about a fifth fewer lag frames across the eight Boss Rush fights in co-op (mean 19.6% to 15.7%; Wire Sponge 27% to 15%, Wheel Gator 15% to 5%).
+
+## v0.58-enemy5
+
+**Player 2's health bar kept in story boss fights.** Reported: in story EXTREME, his bar went away for a few seconds mid-fight against Flame Stag. In Boss Rush his bar is saved after it's drawn and put back every frame, so nothing can wipe it; that now also runs whenever a boss bar is up in the story. (The report couldn't be reproduced here, so this guards against it rather than fixing a seen cause.)
+
+## v0.58-enemy4
+
+**Fixed: player 2 taking sprite memory another sprite was drawing from.** The game decides which sprite rows player 2 may use by how long they have gone undrawn, and it only notices drawing every 16 frames. So he could take rows a boss was drawing from that very frame (seen in Morph Moth's arena as the cocoon comes down), and the two clashed for a few frames. Now the screen's sprites are checked at the moment he takes rows, and rows in use are skipped. Rows a boss starts using later can still clash briefly, as before.
+
+## v0.58-enemy3
+
+**Fixed: player 2 dropped out of Boss Rush at the escape.** When the teleporter room blew up after the eighth Maverick and the players teleported to Zero and Sigma, player 2 was taken out and had to press Start again. Now he comes back by himself at the first moment Start would have let him in (as the Zero fight starts), with full health. Story stage clears work as before.
+
+## v0.58-enemy2
+
+**Fixed: player 2 hidden through the desert sandstorm on the Ride Chaser.** The enemy graphics fix had steered him into the rows the sandstorm loads into, then left him nowhere to go. On the bike he now takes rows the sandstorm doesn't use, as before. Anywhere else, if every free window is taken by enemy graphics, he is placed as before instead of staying hidden.
+
+## v0.58 (in progress)
+
+Patch: `MMX2_Coop_v0.58.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`). Includes
+everything in v0.57 below. Test builds: `23E74FBA`, then `122EDA10` (more moves, no Shoryuken fire on the fire sword), then `5BA1BF12` (Strike Chain's
+lightning stab, Crystal Hunter in the air only with a bigger saber), then `131A9581` (a bolt behind him too), then `CC94E6A1` (Spin Wheel's punches,
+the throw's spin, Speed Burner's icon), then `01B69AA4`, then `8CD1789F` (Spin Wheel's
+first 8 punch frames, Strike Chain's charged chain from the buster), then `0B3E516E` (a flashier punch combo), then `84A58930` (the punches break blocks), then `87EAA990` (a big fist flash, both punches hit bosses), then `07E7A6E9` (a bigger flash out in front of the fist, a longer reach), then `1BED26A4` (the flash 10% bigger and solid, not dithered), then `DC210177` (Silk Shot's triple slash, Bubble Splash just blows bubbles), then `FA0D375F` (Silk Shot: one slash, then the saber circles him back to his hand), then `E553C34B` (Silk Shot: the combo's third slash, its wave going on round him), then `32202B04` (the wave's circle smoother: more steps, a trail along its path), then `EFC3573C` (the circle closes: the wave comes back into his hand in front), then `4B504C85` (Magnet Mine: a dashing slash with a huge saber), then `4B0941C4` (half damage, Speed Burner once a hit and its fire sound, a flashier Sonic Slicer), then `5751C0A5` (story bosses take the same, a clean dive blade, a longer fist flash), then `45AF34A7` (the fist flash a small circle again, the longer reach kept), then `F82EB06D` (Zero punches in the Ride Armor), then `E53BDC72` (techniques hit for 6 and 8), then `1CB4FA8F` (Speed Burner's reach near the floor), then `F507CEDB` (Crystal Hunter's icicle), then `B84BAA2B` (Zero holds Silk Shot's charged block), then `AA920011` (armor on/off, the saber on tough enemies, Wheel Gator's stage without the constant rumble, auto-charge, the story EXTREME freeze).
+
+**Wheel Gator's stage:** the elevator's cyan blocks are fixed in enemy15.
 
 **Wheel Gator's stage doesn't shake:** riding the Dinosaur Tank, the stage started a new rumble every
 second or so, so the screen shook nearly all the time; in co-op that shaking garbled sprites. The constant
@@ -60,7 +173,8 @@ take what they did.
 buster out with the block at its tip (it used to appear on top of him while he stood still), and keeps the
 pose a moment after the throw.
 
-**Fixed: Zero couldn't punch in the Ride Armor** (no Zero could, with or without parts). Y in the armor now punches for Zero as it does for X. On foot nothing changes.
+**Fixed: Zero couldn't punch in the Ride Armor** (user report, found as Black Zero; no Zero could, with or
+without parts). Y in the armor now punches for Zero as it does for X. On foot nothing changes.
 
 **Zero's saber techniques, improved**
 - **Damage:** a technique hits for 6, or 8 on the target's weakness (were 8 and 12; 4 and 6 in earlier test
@@ -108,10 +222,10 @@ pose a moment after the throw.
   really big saber (about twice as long), dashing along the ground, or straight across in the air at his
   height (an air dash, once a jump: he has to land before the next). Costs 2.
 
-## v0.57
+## v0.57 (in progress)
 
 Patch: `MMX2_Coop_v0.57.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`). Includes
-everything in v0.56 below.
+everything in v0.56 below. Test builds: `182B9699` (Zero's special weapons, their shots on a tap), then `04E22D59` (SABER style: the saber techniques).
 
 **New: Zero's special weapons, SABER style**
 - Zero uses X's eight Maverick weapons, the way the MMX3 mod's SABER style does: each weapon gives him a
@@ -503,7 +617,7 @@ the Shoryuken at any health), then `35B72B55` (GBD text moved clear of G.CRUSH, 
 
 ## v0.52 (December 6, 2026)
 
-Patch: `MMX2_Coop_v0.52.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`, and contains the whole mod).
+Patch: `MMX2_Coop_v0.52.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`, and contains the whole mod). Full notes: `source/docs/releases/v0.52.md`.
 
 **New: Boss Rush rework**
 - **One stage instead of eight.** Boss Rush starts in the X-Hunter base's teleporter room (stage 12) with
