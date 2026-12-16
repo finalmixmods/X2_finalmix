@@ -13,7 +13,7 @@ If your file is 1,573,376 bytes, it has a 512-byte header. Remove the header fir
 
 ## 2. Apply the patch
 
-Download `MMX2_Coop_v0.58.bps` from this repository or the [Releases](../../releases) page, then use one of these:
+Download `MMX2_Coop_v0.58.bps` from the [Releases](../../releases) page, then use one of these:
 
 ### In your browser (easiest)
 
@@ -29,9 +29,7 @@ Download `MMX2_Coop_v0.58.bps` from this repository or the [Releases](../../rele
 3. Pick `MMX2_Coop_v0.58.bps`, then your ROM.
 4. Choose where to save the patched game.
 
-Keep your original ROM. Patching makes a new file and doesn't change the original.
-
-After patching, the new file should have CRC32 `0C9559FF` (SHA-1 `c9fb58cf466e7b5ce3ed06007f7eaf63a87af7d1`).
+The patched game is 2 MB (2,097,152 bytes) with CRC32 `18839A91`. Keep your original ROM. Patching makes a new file and doesn't change the original.
 
 ## 3. Pick an emulator
 
@@ -44,7 +42,7 @@ Mega Man X2 uses the Cx4 chip, so use an emulator that supports it:
 
 For co-op, set up two controllers (or a controller and keyboard) as player 1 and player 2.
 
-**Slowdown with two players?** Running two characters is a lot for the SNES CPU, so busy parts of some stages slow down in co-op (much less since v0.53, which runs the game's own code at the faster ROM speed). If your emulator has a **CPU overclock** option, turn it on and most of the slowdown goes away.
+**Slowdown with two players?** Running two characters is a lot for the SNES CPU, so busy parts of some stages slow down in co-op (much less since v0.53, which runs the game's own code at the faster ROM speed). Your emulator can take most of it away: in **RetroArch** with the **Snes9x** core, set the core option **Reduce Slowdown** to **Compatible** (**Max** is no faster for this game). In other emulators, turn on the **CPU overclock** option if there is one.
 
 ## 4. Controls
 
@@ -71,8 +69,12 @@ For co-op, set up two controllers (or a controller and keyboard) as player 1 and
 
 - **"Checksum mismatch" or the patch won't apply:** your ROM is a different version, such as the Japanese Rockman X2 or a re-release, or it still has a header. The patch only works on the unheadered USA version.
 - **Black screen or the game won't start:** your emulator may not support the Cx4 chip. Try one of the emulators listed above.
-- **The game slows down with two players:** turn on your emulator's CPU overclock option (see step 3).
+- **The game slows down with two players:** in RetroArch's Snes9x core set **Reduce Slowdown** to **Compatible**; elsewhere, turn on the emulator's CPU overclock option (see step 3).
 - **Player 2 can't join:** check that a second controller is set up as player 2 in your emulator's input settings, then press Start on it during a stage, not on a menu.
+
+## For collaborators
+
+The source, build scripts and tests are in [`source/`](source/). See [source/README.md](source/README.md).
 
 ## Credits
 
