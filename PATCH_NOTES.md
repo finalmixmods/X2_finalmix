@@ -1,5 +1,15 @@
 # Mega Man X2 Co-op (Final Mix Mod): Patch Notes
 
+**Current release: v0.58.1** (`MMX2_Coop_v0.58.1.bps`, for Mega Man X2 (USA), CRC32 `947B0355`; the patched game's CRC32 is `AA5C5515`). v0.58.1 is the first release since v0.52: v0.58 (`18839A91`) was finished but never released, and v0.58.1 is v0.58 with two co-op fixes, listed first. v0.58 itself was built up in a series of test builds (enemy1 to enemy31); the changes of each are listed after that, newest at the top, then the v0.58 base.
+
+## v0.58.1
+
+Two co-op fixes where player 2 could be frozen for good. Single player plays exactly as in v0.58.
+
+- **Fixed: player 2 frozen at a sub-boss.** A sub-boss's intro freezes the nearest player and then lets "the player" go when it's over. In co-op the freeze could land on player 2 (when he ran ahead) and the release on player 1, so player 2 couldn't move while the sub-boss fought (reported at Raider Killer in Magna Centipede's stage, player 2 as X). Now, when an enemy lets one player go, a frozen partner is let go at the same time. *(Test build enemy32.)*
+- **Fixed: the big lift in Overdrive Ostrich's stage in co-op.** The lift is a one-player sequence: it freezes whoever stands on it, carries him up and moves him to the next area. In co-op it could freeze player 2 (if he got on first) and then carry and move player 1, leaving player 2 frozen at the bottom; and player 2 standing on it alone could set it off and send player 1 up from wherever he was, which could drop him into a pit. Now the lift starts only when player 1 gets on, and the whole sequence is his. Player 2 can stand on it and wait; he comes along, carried if he's on it or brought along by co-op otherwise. *(Test build enemy33.)*
+- Checked that no other part of the game works like that lift; Sigma's final fight, which also freezes and moves the player, already plays correctly in co-op.
+
 ## v0.58-enemy31
 
 - **Fixed: the title menus could freeze the game.** Pressing Start on the same frame as Up, Down, Select or B (on the main menu, the difficulty menus, Boss Rush or VS mode) made the menu draw itself twice in one frame. That overflowed the buffer the game uses to update the screen, and the game stopped on a black screen. The menu now draws only once per frame, and what you see is the same as pressing the buttons one after the other. Every earlier build had this; the original game doesn't.
@@ -135,7 +145,7 @@ Fixes from a full review of the build.
 
 **Fixed: player 2 hidden through the desert sandstorm on the Ride Chaser.** The enemy graphics fix had steered him into the rows the sandstorm loads into, then left him nowhere to go. On the bike he now takes rows the sandstorm doesn't use, as before. Anywhere else, if every free window is taken by enemy graphics, he is placed as before instead of staying hidden.
 
-## v0.58 (in progress)
+## v0.58
 
 Patch: `MMX2_Coop_v0.58.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`). Includes
 everything in v0.57 below. Test builds: `23E74FBA`, then `122EDA10` (more moves, no Shoryuken fire on the fire sword), then `5BA1BF12` (Strike Chain's
@@ -222,7 +232,7 @@ without parts). Y in the armor now punches for Zero as it does for X. On foot no
   really big saber (about twice as long), dashing along the ground, or straight across in the air at his
   height (an air dash, once a jump: he has to land before the next). Costs 2.
 
-## v0.57 (in progress)
+## v0.57
 
 Patch: `MMX2_Coop_v0.57.bps` (applies to the original Mega Man X2 (USA) ROM, CRC32 `947B0355`). Includes
 everything in v0.56 below. Test builds: `182B9699` (Zero's special weapons, their shots on a tap), then `04E22D59` (SABER style: the saber techniques).
