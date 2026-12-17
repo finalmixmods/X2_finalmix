@@ -13,23 +13,23 @@ If your file is 1,573,376 bytes, it has a 512-byte header. Remove the header fir
 
 ## 2. Apply the patch
 
-Download `MMX2_Coop_v0.58.bps` from the [Releases](../../releases) page, then use one of these:
+Download `MMX2_Coop_v0.58.1.bps` from the [Releases](../../releases) page, then use one of these:
 
 ### In your browser (easiest)
 
 1. Open [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 2. For **ROM file**, choose your Mega Man X2 ROM. The page shows its CRC32, so you can check step 1 here.
-3. For **Patch file**, choose `MMX2_Coop_v0.58.bps`.
+3. For **Patch file**, choose `MMX2_Coop_v0.58.1.bps`.
 4. Click **Apply patch** and save the new file.
 
 ### On your computer
 
 1. Download [Flips](https://github.com/Alcaro/Flips) (Windows, Linux; Mac users can use Rom Patcher JS).
 2. Open Flips and click **Apply Patch**.
-3. Pick `MMX2_Coop_v0.58.bps`, then your ROM.
+3. Pick `MMX2_Coop_v0.58.1.bps`, then your ROM.
 4. Choose where to save the patched game.
 
-The patched game is 2 MB (2,097,152 bytes) with CRC32 `18839A91`. Keep your original ROM. Patching makes a new file and doesn't change the original.
+The patched game is 2 MB (2,097,152 bytes) with CRC32 `AA5C5515`. Keep your original ROM. Patching makes a new file and doesn't change the original.
 
 ## 3. Pick an emulator
 
