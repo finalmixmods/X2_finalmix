@@ -13,23 +13,23 @@ If your file is 1,573,376 bytes, it has a 512-byte header. Remove the header fir
 
 ## 2. Apply the patch
 
-Download `MMX2_Coop_v0.58.1.bps` from the [Releases](../../releases) page, then use one of these:
+Download `MMX2_Coop_v0.58.2.bps` from the [Releases](../../releases) page, then use one of these:
 
 ### In your browser (easiest)
 
 1. Open [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 2. For **ROM file**, choose your Mega Man X2 ROM. The page shows its CRC32, so you can check step 1 here.
-3. For **Patch file**, choose `MMX2_Coop_v0.58.1.bps`.
+3. For **Patch file**, choose `MMX2_Coop_v0.58.2.bps`.
 4. Click **Apply patch** and save the new file.
 
 ### On your computer
 
 1. Download [Flips](https://github.com/Alcaro/Flips) (Windows, Linux; Mac users can use Rom Patcher JS).
 2. Open Flips and click **Apply Patch**.
-3. Pick `MMX2_Coop_v0.58.1.bps`, then your ROM.
+3. Pick `MMX2_Coop_v0.58.2.bps`, then your ROM.
 4. Choose where to save the patched game.
 
-The patched game is 2 MB (2,097,152 bytes) with CRC32 `AA5C5515`. Keep your original ROM. Patching makes a new file and doesn't change the original.
+The patched game is 2 MB (2,097,152 bytes) with CRC32 `AD5FC06A`. Keep your original ROM. Patching makes a new file and doesn't change the original.
 
 ## 3. Pick an emulator
 
@@ -54,6 +54,7 @@ For co-op, set up two controllers (or a controller and keyboard) as player 1 and
 | Zero's double jump | Press **B** again in the air (once per jump); **Y** in the air is the spin slash |
 | Zero's air dash slash | **Y** during an air dash: the dash slash, as in a ground dash |
 | Zero's yellow saber wave | With the **buster part**, hold **Y** past the yellow blast (about 2.5 s) and let go |
+| Zero on a ladder | **Y** fires his buster; hold **Left** or **Right** to pick the side. A full charge fires the yellow blast, a half charge the green wave |
 | Player 2 joins | Press **Start on controller 2** during a stage |
 | Player 2 leaves | **Select on controller 2** |
 | Computer helper | Pause with **Start**, press **L**. Press **L** in the pause menu again to send him away |
@@ -72,9 +73,6 @@ For co-op, set up two controllers (or a controller and keyboard) as player 1 and
 - **The game slows down with two players:** in RetroArch's Snes9x core set **Reduce Slowdown** to **Compatible**; elsewhere, turn on the emulator's CPU overclock option (see step 3).
 - **Player 2 can't join:** check that a second controller is set up as player 2 in your emulator's input settings, then press Start on it during a stage, not on a menu.
 
-## For collaborators
-
-The source, build scripts and tests are in [`source/`](source/). See [source/README.md](source/README.md).
 
 ## Credits
 
