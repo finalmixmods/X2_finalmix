@@ -1,10 +1,50 @@
 # Mega Man X2 Co-op (Final Mix Mod): Patch Notes
 
-**Current release: v0.58.2** (`MMX2_Coop_v0.58.2.bps`, for Mega Man X2 (USA), CRC32 `947B0355`; the patched game's CRC32 is `AD5FC06A`). v0.58.2 is the first release since v0.52: v0.58 (`18839A91`) and v0.58.1 (`AA5C5515`) were finished but never released. v0.58.2 is v0.58.1 with Zero on ladders, listed first; then v0.58.1's two co-op fixes. v0.58 itself was built up in a series of test builds (enemy1 to enemy31); the changes of each are listed after that, newest at the top, then the v0.58 base.
+**Current release: v0.58.3** (`MMX2_Coop_v0.58.3.bps`, for Mega Man X2 (USA), CRC32 `947B0355`; the patched game's CRC32 is `4B2346D5`). v0.58.3 is a bug-fix release on top of v0.58.2 (`AD5FC06A`), the first release since v0.52: v0.58 (`18839A91`) and v0.58.1 (`AA5C5515`) were finished but never released. v0.58 itself was built up in a series of test builds (enemy1 to enemy31); the changes of each are listed below, newest at the top, then the v0.58 base.
+
+## v0.58.3
+
+Bug fixes: the ones players reported (thank you!), and the ones a full sweep of the game before the release turned up, nearly all of them in co-op and VS mode.
+
+**Reported by players, and other fixes**
+
+- **Fixed: Sigma froze in the EXTREME Boss Rush.** In his first form he could get stuck for good in his fireball pose (and now and then with his sparks). On EXTREME the enemy shots could fill every slot the game has, and he waited forever for a free one. *(Found by @samsammasm.)*
+- **Fixed: the helmet capsule took your armor off.** In Crystal Snail's stage, the capsule's item tracer demo presses L and R by itself, which the mod read as the armor on/off switch. *(Found by @Juan-n4v7w and @tavionmoore6341.)*
+- **Fixed: much less flicker in co-op.** When a stage loaded new enemies, Zero could turn scrambled for a frame, and then X and Zero were drawn in turns for up to about 0.7 seconds. Now X stays solid and Zero is gone for only a few frames. Single frames of Zero in wrong colors are gone too. A few boss rooms still flicker: see Known issues. *(Found by @camilia129.)*
+- **Fixed: CPU Zero scrambled after pausing** in his Boss Rush fight. *(Found by @dynamic_lio.)*
+- **Fixed: Zero drawn in pieces on bsnes** as player 1, with that emulator's default settings.
+- **Fixed: Snes9x 2005 closing during Magna Centipede's fight.**
+- **Fixed: Zero hanging in his wall slash pose in the air.** Letting go of the wall on the same frame as a slash now gives his air slash, and a charged shot no longer goes into the wall.
+- **Fixed: used armor capsules coming back** while your armor was switched off.
+- **Fixed: armor switched off in one game carrying over** into a new game or a password.
+
+**Co-op and VS mode, found in the full sweep** (most of these are as old as co-op itself)
+
+- **Fixed: player 2 frozen by the search lights** in Magna Centipede's stage, before the sub-boss. A light that spotted player 2 flew to player 1 and let him go instead, so player 2 couldn't move until something hit him; now and then the whole game stayed paused.
+- **Fixed: falling through the floor when the other player picks up energy.** The short pause of an energy capsule, a heart tank or a sub tank only stopped the player who took it. The other one kept moving without a floor and could end up stuck in the ground, or dead.
+- **Fixed: falling through the floor as a boss explodes.** Player 2 dropped out of the room if he was in the air at that moment, and beating Magna Centipede while he held player 2 could kill player 1.
+- **Fixed: player 2 stuck inside walls.** When player 1 ran ahead, the edge of the screen pushed player 2 into the ground or a wall, and he stayed there for 4 seconds or more. Now he's back next to player 1 within half a second.
+- **Fixed: both players stuck for good in the closing walls** of the first X-Hunter stage. The walls could shut around them without crushing them. Now that costs a life, as it does solo.
+- **Fixed: player 1 thrown into walls and floors near moving platforms,** lifts and blocks when player 2 was the nearer one.
+- **Fixed: Wheel Gator holding player 2.** Player 1 lost his walls and ceiling meanwhile and could leave the room, and player 2 couldn't shake himself free. Joining while someone was held gave a player 2 without a floor.
+- **Fixed: player 2 frozen after a Dr. Light capsule** when both players stood in it. The capsule now stays with whoever stepped in first.
+- **Fixed: player 2 shut inside a boss door** as it closed behind player 1.
+- **Fixed: the launch ramp in Overdrive Ostrich's stage on foot.** It only carried one of the two; the other fell through it into the pit. (On the Ride Chaser it always worked.)
+- **Fixed: the passenger on the Ride Chaser disappearing** after the bike took a hit. He stayed invisible for the rest of the ride, and could still be invisible after getting off.
+- **Fixed: heavy co-op flicker on Mesen.** Mesen runs the program of the game's Cx4 chip for real, and there the mod took leftover, hidden sprites for ones on screen. Player 2 found no sprite memory of his own, so X and Zero were drawn in turns for up to two thirds of a boss fight. Now Mesen is on a par with Snes9x. A real cartridge or an FPGA console runs the chip the same way and should gain too, but that isn't tested.
+- **Fixed: VS mode could freeze the game.** When X's half-charged shot hit someone just as its burst was ending, a later half-charged shot could stop the game for good, in the middle of the match.
+- **Fixed: the next VS round not starting after you lost one.** If you ran straight back into the arena, your opponent didn't come in, or nobody took damage, until you stood still for a moment.
+- **Fixed: the CPU's X running into the spikes** in the VS arena with the spike pit. He was dead less than a second into every round. Now he stays on his side and fights.
+- **Fixed: VS starting outside the arena** if you held Left while the match loaded. Player 2 then got stuck in the door.
+
+**Known issues**
+
+- Co-op: in some boss rooms the SNES's sprite memory is completely full, so X and Zero still have to be drawn in turns. Flame Stag's is the worst (about half the fight), then Overdrive Ostrich, Wheel Gator, Crystal Snail and the Magna Quartz room.
+- The old Snes9x 2005 core shows Morph Moth and Crystal Snail's spinning shell as colored boxes. The original game does the same there; use the regular Snes9x core.
 
 ## v0.58.2
 
-Zero on ladders. X plays exactly as in v0.58.1.
+v0.58.1 with Zero on ladders. X plays exactly as in v0.58.1.
 
 - **New: Zero shoots on ladders.** A tap of **Y** fires his buster, in his ladder-shot pose (one hand on the ladder, the buster out). Hold **Left** or **Right** to pick the side; the pose is mirrored for the left. Before, Y did nothing for Zero on a ladder. *(Test build enemy34.)*
 - **New: Zero's charged shots on ladders.** Letting go of a full charge fires the yellow blast from the buster, a half charge the green wave, as on a wall (with the buster part, the longest charge gives the yellow saber wave, as everywhere). Left or Right held when you let go picks the side; otherwise he fires the way he faces. Before, the charge was lost. Special weapons on a ladder work as before (a full charge with the buster part fires the weapon). *(Test build enemy35.)*
